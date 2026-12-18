@@ -25,7 +25,7 @@
 <iframe id="p" title="Panorama RBK" allow="clipboard-write"></iframe>
 <div id="aviso" style="display:none;color:#fff;font:16px Arial,sans-serif;text-align:center;padding:40px 20px">Panorama RBK<br><small>Link do painel ainda não configurado.</small></div>
 <script>
-var PAINEL = 'COLE_AQUI_O_LINK_EXEC';   // link do App da Web (termina em /exec)
+var PAINEL = 'https://script.google.com/macros/s/AKfycbxzvf1nKMEfDI4gDQmUYk2Rp7eDJlTMCt93g4MwKPnF3FUaG6HWzY9pVfQGyFLTWEVnmA/exec';   // link do App da Web (termina em /exec)
 if (/^https:\/\/script\.google\.com\//.test(PAINEL)) document.getElementById('p').src = PAINEL;
 else { document.getElementById('p').style.display='none'; document.getElementById('aviso').style.display='block'; }
 </script>
