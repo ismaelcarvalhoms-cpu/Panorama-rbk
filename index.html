@@ -84,6 +84,10 @@
   .assina .i{color:#ff8a3d}
   #instalar{display:none;margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--ink);width:100%;padding:12px;border-radius:14px;font-size:14px;cursor:pointer}
 
+  /* ===== Aberto como aplicativo: o painel ocupa a janela toda ===== */
+  #painel{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:4;background:var(--brand)}
+  .app .card{display:none}
+
   @media (prefers-reduced-motion:reduce){
     .splash{display:none}.card{animation:none;opacity:1;transform:none}.bars i{animation:none;height:var(--h)}
   }
@@ -119,6 +123,17 @@
   var pe=null, b=document.getElementById('instalar');
   window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); pe=e; b.style.display='block'; });
   b.addEventListener('click',function(){ if(!pe) return; pe.prompt(); pe.userChoice.finally(function(){ pe=null; b.style.display='none'; }); });
+
+  // Aberto pelo ícone do aplicativo: mostra o painel direto, sem barra de endereço.
+  // No iPhone (navigator.standalone) segue o botão, porque o Safari não guarda o acesso dentro de um quadro.
+  if(window.matchMedia('(display-mode: standalone)').matches && !('standalone' in navigator)){
+    var q=document.createElement('iframe');
+    q.id='painel'; q.title='Panorama RBK';
+    q.allow='clipboard-read; clipboard-write; web-share; fullscreen';
+    q.src=document.getElementById('abrir').href;
+    document.documentElement.classList.add('app');
+    document.body.appendChild(q);
+  }
 </script>
 </body>
 </html>
